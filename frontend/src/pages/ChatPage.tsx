@@ -4,6 +4,7 @@ import {
   Bot,
   CheckCircle2,
   Clock,
+  Eye,
   FileText,
   Filter,
   Loader2,
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 import { listSopOptionsApi } from '../api/chat';
 import { MarkdownMessage } from '../components/chat/MarkdownMessage';
+import { PdfViewerModal, type PdfViewerTarget } from '../components/pdf/PdfViewerModal';
 import { useChatStream } from '../hooks/useChatStream';
 import type { ChatCitation, SopDocumentOption } from '../types/chat';
 
@@ -66,7 +68,26 @@ export function ChatPage() {
   const [input, setInput] = useState('');
   const [sopOptions, setSopOptions] = useState<SopDocumentOption[]>([]);
   const [expandedCitationKey, setExpandedCitationKey] = useState<string | null>(null);
+  const [pdfTarget, setPdfTarget] = useState<PdfViewerTarget | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
+
+  const openCitationPdf = (cit: ChatCitation, citKey: string) => {
+    if (!cit.doc_id) {
+      setExpandedCitationKey((prev) => (prev === citKey ? null : citKey));
+      return;
+    }
+    const matchedDoc = sopOptions.find((doc) => doc.id === cit.doc_id);
+    setPdfTarget({
+      docId: cit.doc_id,
+      docCode: cit.doc_code || matchedDoc?.document_code,
+      title: matchedDoc?.title,
+      fileName: cit.file || matchedDoc?.file_name || 'sop_document.pdf',
+      initialPage: cit.page,
+      sectionTitle: cit.section_title,
+      score: cit.score,
+      snippet: cit.snippet,
+    });
+  };
 
   useEffect(() => {
     let mounted = true;
@@ -270,26 +291,45 @@ export function ChatPage() {
                             const isOpen = expandedCitationKey === citKey;
                             const label = cit.doc_code || cit.file;
                             return (
-                              <button
-                                key={citKey}
-                                type="button"
-                                onClick={() =>
-                                  setExpandedCitationKey(isOpen ? null : citKey)
-                                }
-                                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-mono transition-all ${
-                                  isOpen
-                                    ? 'bg-brand-600/25 border-brand-400 text-white shadow-glow-cyan'
-                                    : 'bg-slate-900/90 border-slate-700 hover:border-brand-400/60 text-sky-300'
-                                }`}
-                              >
-                                <FileText className="w-3.5 h-3.5 text-brand-400" />
-                                <span className="font-semibold">{label}</span>
-                                <span className="text-slate-400">|</span>
-                                <span>Trang {cit.page}</span>
-                                <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700/50 text-[10px]">
-                                  {Math.round(cit.score * 100)}%
-                                </span>
-                              </button>
+                              <div key={citKey} className="inline-flex items-stretch">
+                                <button
+                                  type="button"
+                                  onClick={() => openCitationPdf(cit, citKey)}
+                                  title={
+                                    cit.doc_id
+                                      ? `Mở PDF tại trang ${cit.page}`
+                                      : 'Xem trích đoạn đối soát'
+                                  }
+                                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 ${
+                                    cit.doc_id && cit.snippet ? 'rounded-l-lg' : 'rounded-lg'
+                                  } border text-xs font-mono transition-all bg-slate-900/90 border-slate-700 hover:border-brand-400/70 hover:bg-brand-600/15 text-sky-300`}
+                                >
+                                  <FileText className="w-3.5 h-3.5 text-brand-400" />
+                                  <span className="font-semibold">{label}</span>
+                                  <span className="text-slate-400">|</span>
+                                  <span>Trang {cit.page}</span>
+                                  <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700/50 text-[10px]">
+                                    {Math.round(cit.score * 100)}%
+                                  </span>
+                                </button>
+                                {cit.doc_id && cit.snippet && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setExpandedCitationKey(isOpen ? null : citKey)
+                                    }
+                                    title="Xem nhanh trích đoạn"
+                                    aria-label="Xem nhanh trích đoạn"
+                                    className={`px-2 py-1.5 rounded-r-lg border-y border-r text-xs transition-colors ${
+                                      isOpen
+                                        ? 'bg-brand-600/25 border-brand-400 text-white'
+                                        : 'bg-slate-900/90 border-slate-700 hover:border-brand-400/70 text-slate-400 hover:text-white'
+                                    }`}
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                              </div>
                             );
                           })}
                         </div>
@@ -402,6 +442,8 @@ export function ChatPage() {
           <span>{input.length}/1000</span>
         </div>
       </div>
+
+      <PdfViewerModal target={pdfTarget} onClose={() => setPdfTarget(null)} />
     </div>
   );
 }
