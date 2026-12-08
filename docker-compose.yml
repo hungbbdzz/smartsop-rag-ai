@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: smartsop-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-smartsop}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartsop_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-smartsop_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smartsop} -d ${POSTGRES_DB:-smartsop_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: smartsop-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      DEBUG: ${DEBUG:-False}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-smartsop}:${POSTGRES_PASSWORD:-smartsop_secret}@db:5432/${POSTGRES_DB:-smartsop_db}
+      SECRET_KEY: ${SECRET_KEY:-smartsop-change-me-in-production}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-1.5-flash}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+      EMBEDDING_MODEL_NAME: ${EMBEDDING_MODEL_NAME:-BAAI/bge-m3}
+      SIMILARITY_THRESHOLD: ${SIMILARITY_THRESHOLD:-0.65}
+      UPLOAD_DIR: /app/backend/data/uploads
+      CHROMA_PERSIST_DIR: /app/backend/data/chromadb
+      BACKEND_CORS_ORIGINS: '["http://localhost:3000","http://localhost:5173"]'
+    volumes:
+      - backend_uploads:/app/backend/data/uploads
+      - chroma_data:/app/backend/data/chromadb
+      - ./data/sops:/app/data/sops:ro
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: smartsop-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+
+volumes:
+  postgres_data:
+  backend_uploads:
+  chroma_data:

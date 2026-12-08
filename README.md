@@ -1,30 +1,44 @@
 # SmartSOP AI — Industrial SOP Management & RAG Assistant
 
-SmartSOP AI is an async FastAPI + RAG platform designed for electronics manufacturing and SMT (Surface-Mount Technology) assembly lines. It centralizes factory Standard Operating Procedures (SOPs), enforces role-based equipment and incident ticket workflows, and parses complex multi-page PDF manuals into table-aware chunks for grounded troubleshooting assistance.
+SmartSOP AI is a full-stack FastAPI + React + RAG platform designed for electronics manufacturing and SMT (Surface-Mount Technology) assembly lines. It centralizes factory Standard Operating Procedures (SOPs), enforces role-based equipment and incident ticket workflows, ingests complex multi-page PDF manuals into table-aware chunks in ChromaDB, and delivers grounded SSE-streaming troubleshooting answers with verifiable PDF page citations.
 
 * Architecture & Database Schema: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
-* Sample Industrial Dataset: [data/sops/README.md](./data/sops/README.md)
-* Interactive UI Prototypes: [docs/ui-prototypes/index.html](./docs/ui-prototypes/index.html)
+* Industrial SOP & Manual Dataset: [data/sops/README.md](./data/sops/README.md) (`15 PDFs` | `155 pages` | `97 Markdown tables` | `642 chunks`)
+* RAG Benchmark Report (50 Ground-Truth Q&A): [data/eval/benchmark_report.md](./data/eval/benchmark_report.md)
+* Interactive HTML UI Prototypes: [docs/ui-prototypes/index.html](./docs/ui-prototypes/index.html)
 
 ---
 
 ## Key Features
 
-1. **SOP Document Management & Secure File Streaming:**
-   * PDF upload with automatic SHA-256 checksum calculation to block duplicate files.
-   * Authenticated binary PDF streaming (`GET /api/v1/sop_documents/{id}/file`) protected by Bearer JWT tokens.
-2. **Table-Aware PDF Ingestion Pipeline (`pdfplumber` + `langchain-text-splitters`):**
-   * Extracts error-code and defect matrices into structured Markdown tables (`| ... |`) with cross-page table header inheritance.
-   * Detects H1/H2/H3 section headings via font size and numbering patterns.
-   * Splits long tables by row groups while repeating column headers in every chunk so error codes and corrective steps never lose context.
-3. **Incident Ticket Lifecycle Management:**
-   * Tracks factory equipment incidents linked to production lines, machines, and error codes.
-   * Enforces strict state-machine transitions (`OPEN` -> `IN_PROGRESS` -> `RESOLVED` -> `CLOSED`, rejecting direct `OPEN` -> `RESOLVED` jumps) with automatic `started_at` and `resolved_at` timestamps for MTTR calculation.
-4. **JWT Authentication & 4-Role RBAC Middleware:**
-   * Role-based permissions enforced via FastAPI dependencies across `ADMIN`, `FACTORY_MANAGER`, `SHIFT_ENGINEER`, and `OPERATOR`.
-   * Bcrypt password hashing, 8-hour shift-aligned JWT tokens, and automatic self-deletion prevention for admins.
-5. **Planned RAG Query Engine & React Operations Console:**
-   * Multilingual `BAAI/bge-m3` embeddings + ChromaDB vector store, dual error-code + semantic retrieval, anti-hallucination prompt guardrails with page citations, SSE streaming, and a React 18 + Tailwind CSS dashboard.
+1. **SOP Document Management & Authenticated PDF Streaming:**
+   * PDF upload with automatic SHA-256 checksum deduplication and async vector re-ingestion triggers.
+   * Authenticated binary PDF streaming (`GET /api/v1/sop_documents/{id}/file`) rendered inline in a modal PDF citation viewer (`#page={N}`).
+2. **Table-Aware PDF Ingestion Pipeline (`pdfplumber` + `BAAI/bge-m3` + ChromaDB):**
+   * Separates prose and tables cleanly via bounding-box filtering, exports structured Markdown tables (`| ... |`) with cross-page header inheritance, and detects section headings.
+   * Repeats column headers across split table chunks (`TableAwareChunker`) so error codes and corrective steps never lose context.
+3. **Dual-Retrieval Anti-Hallucination RAG & SSE Chat:**
+   * Combines dense cosine similarity search with extended regex error-code boosting (`E-*`, `ALM-*`, `ERR-*`, `SP-*`, `ESD-*`, `SPI-*`, `PCB-D*`).
+   * Fast out-of-domain refusal without calling the LLM when similarity falls below threshold, dual LLM provider support (`Gemini` / `Ollama`), verified citation extraction, and `ChatAuditLog` telemetry (TTFT, total latency).
+4. **Incident Ticket Workflow & AI SOP Auto-Suggestion:**
+   * Real-time SOP suggestions (`GET /api/v1/incident_tickets/suggest-sop`) as engineers type equipment fault codes.
+   * Strict state-machine transitions (`OPEN` -> `IN_PROGRESS` -> `RESOLVED` -> `CLOSED`, blocking direct `OPEN` -> `RESOLVED`) with MTTR computation.
+5. **Dark Industrial Operations Console (React 18 + Vite + Tailwind CSS):**
+   * 4-role RBAC UI (`ADMIN`, `FACTORY_MANAGER`, `SHIFT_ENGINEER`, `OPERATOR`), SSE streaming Markdown chat with safety callouts, Recharts KPI analytics, and Admin system/audit panels.
+
+---
+
+## Quantitative Benchmark (`data/eval/benchmark_report.md`)
+
+Evaluated across **50 curated ground-truth queries** spanning `explicit_error_code`, `descriptive_symptom`, `safety_maintenance`, and `out_of_domain` traps against the **15-PDF / 642-chunk** SMT corpus (`python backend/scripts/eval_rag_benchmark.py --mode offline`):
+
+| Metric | Observed Result |
+| :--- | :---: |
+| **Context Recall@5 (Doc + Keywords)** | **95.00%** |
+| **Document Recall@5 (File Match)** | **95.00%** |
+| **Error-Code Exact Hit Rate** | **100.00%** |
+| **Out-of-Domain Refusal Accuracy** | **100.00%** |
+| **Retrieval Latency (Mean / P50 / P95)** | **13.78 / 2.92 / 36.21 ms** |
 
 ---
 
@@ -34,11 +48,10 @@ SmartSOP AI is an async FastAPI + RAG platform designed for electronics manufact
 | :--- | :--- |
 | **Backend API** | Python 3.12, FastAPI, Uvicorn, Pydantic v2 |
 | **Database & ORM** | SQLAlchemy 2.0 (Async), `asyncpg` (PostgreSQL) / `aiosqlite` (Local Dev), Alembic |
-| **Auth & Security** | PyJWT (HS256), Passlib + Bcrypt, 4-Role RBAC dependencies |
-| **PDF & Chunking** | `pdfplumber`, `pypdf`, `langchain-text-splitters`, ReportLab |
-| **Vector & LLM (Planned)** | `BAAI/bge-m3`, ChromaDB, Google Gemini API / Ollama Local |
-| **Frontend (Prototype Ready)** | React 18, Vite, Tailwind CSS, Lucide Icons, Recharts |
-| **Testing** | Pytest, `pytest-asyncio`, HTTPX `ASGITransport` |
+| **Auth & Security** | PyJWT (HS256), Passlib + Bcrypt, 4-Role RBAC |
+| **RAG & Ingestion** | `pdfplumber`, `langchain-text-splitters`, `BAAI/bge-m3`, ChromaDB, Gemini API / Ollama |
+| **Frontend Client** | React 18, TypeScript, Vite, Tailwind CSS, Zustand, Axios, `react-markdown`, Recharts, Lucide |
+| **Deployment & QA** | Docker, Docker Compose, Nginx SSE Reverse Proxy, Pytest (`76/76` passing) |
 
 ---
 
@@ -50,25 +63,32 @@ SmartSOP AI is an async FastAPI + RAG platform designed for electronics manufact
 │   ├── alembic/                  # Async SQLAlchemy database migrations
 │   ├── app/
 │   │   ├── core/                 # Settings, async DB engine, JWT security, RBAC dependencies
-│   │   ├── models/               # 7 SQLAlchemy ORM models (users, lines, machines, SOPs, chunks, tickets, logs)
-│   │   ├── rag/                  # Embeddings, ChromaDB, dual-retrieval, prompt guardrails, LLM & SSE
-│   │   ├── routers/              # REST & SSE endpoints (auth, users, lines, machines, SOPs, tickets, chat)
-│   │   ├── schemas/              # Pydantic v2 request/response models
-│   │   ├── services/             # Business services (ticket SOP auto-suggestion)
+│   │   ├── models/               # 7 SQLAlchemy ORM models
+│   │   ├── rag/                  # Embeddings, ChromaDB, dual-retrieval, guardrails, LLM & SSE
+│   │   ├── routers/              # REST & SSE API routers (auth, users, lines, machines, SOPs, tickets, chat, dashboard, admin)
+│   │   ├── schemas/              # Pydantic v2 schemas
+│   │   ├── services/             # Dashboard KPI analytics & ticket SOP auto-suggestion
 │   │   ├── utils/                # pdf_parser.py & chunker.py (table-aware PDF ingestion)
-│   │   └── main.py               # FastAPI application entrypoint
-│   ├── scripts/
-│   │   ├── seed_data.py          # Idempotent seed script (4 roles, 2 SMT lines, 5 machines, 3 SOPs)
-│   │   └── generate_additional_sops.py
-│   ├── tests/                    # Automated test suite (69/69 passing)
-│   ├── .env.example
+│   │   └── main.py               # FastAPI entrypoint
+│   ├── scripts/                  # seed_data.py, generate_additional_sops.py, eval_rag_benchmark.py
+│   ├── tests/                    # Automated pytest suite (76 tests)
+│   ├── Dockerfile
 │   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── api/                  # Axios clients & SSE ReadableStream consumer
+│   │   ├── components/           # AppShell, ProtectedRoute, MarkdownMessage, PdfViewerModal
+│   │   ├── hooks/                # useChatStream hook
+│   │   ├── pages/                # Login, Chat, SOPs, Tickets, Dashboard KPI, Admin
+│   │   ├── store/                # Zustand authStore
+│   │   └── types/                # TypeScript domain contracts
+│   ├── Dockerfile
+│   └── nginx.conf
 ├── data/
-│   ├── generate_sample_sops.py   # Sample industrial SOP PDF generator
-│   └── sops/                     # Sample SMT manuals & SOP PDFs + provenance metadata
-└── docs/
-    ├── ARCHITECTURE.md           # System architecture, ERD, RBAC matrix, and ticket state machine
-    └── ui-prototypes/            # Interactive 6-screen Dark Industrial HTML prototype
+│   ├── eval/                     # 50-question ground_truth_qa.json & benchmark reports
+│   └── sops/                     # 15 SMT technical manuals & factory SOP PDFs (155 pages)
+├── docs/                         # Architecture documentation & interactive HTML UI prototypes
+└── docker-compose.yml            # PostgreSQL 16 + FastAPI Backend + Nginx React Frontend
 ```
 
 ---
@@ -77,50 +97,61 @@ SmartSOP AI is an async FastAPI + RAG platform designed for electronics manufact
 
 | Phase | Milestone | Focus Area | Status |
 | :---: | :--- | :--- | :---: |
-| **Phase 1** | **M1.1** | Project setup, 7-table async ORM schema, Alembic migrations, idempotent seed script | **Done** |
-| | **M1.2** | JWT authentication, Bcrypt password hashing, profile & token validation tests | **Done** |
-| | **M1.3** | RBAC dependencies, CRUD APIs (Lines, Machines, Users, Tickets, SOPs + SHA-256 upload) | **Done** |
-| **Phase 2** | **M2.1** | `pdfplumber` Markdown table extraction, heading detection, table-aware chunking | **Done** |
-| | **M2.2** | `BAAI/bge-m3` embeddings, ChromaDB vector store, background ingestion worker | **Done** |
-| **Phase 3** | **M3.x** | Dual-retrieval (error-code regex + cosine search), guardrails, citations, SSE chat & ticket SOP suggestion | **Done** |
-| **Phase 4** | **M4.x** | React 18 + Vite frontend (SSE streaming UI, PDF citation viewer, KPI dashboard) | **Next** |
-| **Phase 5** | **M5.x** | RAG quality benchmarks, evaluation suite, and multi-container Docker Compose setup | *Planned* |
+| **Phase 1** | **M1.1–1.3** | 7-table async ORM, Alembic migrations, seed data, JWT auth, RBAC & CRUD APIs | **Done** |
+| **Phase 2** | **M2.1–2.2** | `pdfplumber` Markdown tables, `TableAwareChunker`, `BAAI/bge-m3`, ChromaDB ingestion | **Done** |
+| **Phase 3** | **M3.x** | Dual-retrieval, anti-hallucination citations, Gemini/Ollama SSE chat, Dashboard & Admin APIs | **Done** |
+| **Phase 4** | **M4.1–4.4** | React 18 + Vite UI: Auth, SSE Chat, PDF Citation Viewer, SOPs, Tickets, Recharts KPI, Admin | **Done** |
+| **Phase 5** | **M5.1–5.2** | 50-question RAG evaluation benchmark & Docker Compose production packaging | **Done** |
 
 ---
 
 ## Getting Started
 
-### Prerequisites
-* Python 3.11+
-* Git
-
-### Backend Setup & Run
+### Option A: Docker Compose (PostgreSQL + Backend + Frontend)
 ```powershell
-# 1. Create and activate virtual environment (from project root)
+# Copy and customize environment variables as needed (e.g. GEMINI_API_KEY)
+docker compose up --build -d
+```
+* Frontend Web Client: `http://localhost:3000`
+* Backend Swagger Docs: `http://localhost:8000/docs`
+
+### Option B: Local Development
+#### 1. Backend
+```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
+copy backend\.env.example backend\.env
 
-# 2. Install backend dependencies
-cd backend
-pip install -r requirements.txt
-
-# 3. Configure environment variables
-copy .env.example .env
-
-# 4. Run database migrations and load initial seed data
-alembic upgrade head
-python scripts/seed_data.py
-
-# 5. Start the development server
-uvicorn app.main:app --reload --port 8000
+alembic -c backend/alembic.ini upgrade head
+python backend/scripts/seed_data.py
+uvicorn app.main:app --app-dir backend --reload --port 8000
 ```
 
-Interactive API documentation is available once the server is running:
-* Swagger UI: `http://localhost:8000/docs`
-* ReDoc: `http://localhost:8000/redoc`
-
-### Running Tests
+#### 2. Frontend
 ```powershell
-cd backend
-pytest -v
+cd frontend
+npm install
+npm run dev
+```
+* Frontend Dev Server: `http://localhost:5173` (proxies `/api` and `/health` to `http://127.0.0.1:8000`)
+
+#### Seeded Demo Accounts
+| Role | Username | Password |
+| :--- | :--- | :--- |
+| **System Admin** | `admin` | `Admin@2026` |
+| **Factory Manager** | `manager` | `Manager@2026` |
+| **Shift Engineer** | `engineer` | `Engineer@2026` |
+| **Operator** | `operator` | `Operator@2026` |
+
+### Running Tests & Benchmarks
+```powershell
+# Run full backend pytest suite (76 tests)
+.venv\Scripts\pytest -v backend/tests
+
+# Run reproducible offline RAG retrieval benchmark
+.venv\Scripts\python backend/scripts/eval_rag_benchmark.py --mode offline
+
+# Type-check and build frontend
+cd frontend; npm run build
 ```
