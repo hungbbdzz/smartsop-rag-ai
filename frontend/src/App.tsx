@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { LayoutDashboard, Sliders } from 'lucide-react';
+import { Sliders } from 'lucide-react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppShell } from './components/layout/AppShell';
 import { ChatPage } from './pages/ChatPage';
+import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { SopDocumentsPage } from './pages/SopDocumentsPage';
@@ -41,18 +42,7 @@ export function App() {
             path="dashboard"
             element={
               <ProtectedRoute allowedRoles={['SHIFT_ENGINEER', 'FACTORY_MANAGER', 'ADMIN']}>
-                <PlaceholderPage
-                  title="Dashboard KPI Vận hành Nhà xưởng"
-                  milestone="Sẵn sàng cho Milestone 4.4"
-                  description="Trực quan hóa chỉ số MTTR, phân bố sự cố theo dây chuyền sản xuất và Top SOP được tra cứu nhiều nhất với Recharts."
-                  icon={LayoutDashboard}
-                  highlights={[
-                    '4 KPI Cards kết nối /api/v1/dashboard/kpi',
-                    'Biểu đồ xu hướng MTTR theo tuần (Recharts)',
-                    'Biểu đồ tròn phân bố sự cố theo dây chuyền',
-                    'Biểu đồ ngang Top quy trình SOP tra cứu nhiều nhất',
-                  ]}
-                />
+                <DashboardPage />
               </ProtectedRoute>
             }
           />
