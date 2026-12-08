@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
-import { AlertTriangle, FileText, LayoutDashboard, Sliders } from 'lucide-react';
+import { AlertTriangle, LayoutDashboard, Sliders } from 'lucide-react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppShell } from './components/layout/AppShell';
 import { ChatPage } from './pages/ChatPage';
 import { LoginPage } from './pages/LoginPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
+import { SopDocumentsPage } from './pages/SopDocumentsPage';
 import { useAuthStore } from './store/authStore';
 
 export function App() {
@@ -33,23 +34,7 @@ export function App() {
         >
           <Route index element={<Navigate to="/chat" replace />} />
           <Route path="chat" element={<ChatPage />} />
-          <Route
-            path="sops"
-            element={
-              <PlaceholderPage
-                title="Kho Tài liệu SOP & Kỹ thuật SMT"
-                milestone="Sẵn sàng cho Milestone 4.3"
-                description="Quản lý danh sách quy trình chuẩn, tải lên tài liệu PDF mới kèm gắn dây chuyền/máy, kích hoạt vector hóa ChromaDB và xem trực tiếp PDF nội bộ qua token xác thực."
-                icon={FileText}
-                highlights={[
-                  'Bảng danh mục 15+ tài liệu SMT & trạng thái Ingestion',
-                  'Upload PDF có kiểm tra trùng lặp SHA-256',
-                  'Kích hoạt Re-ingest vector hóa bất đồng bộ',
-                  'Xem PDF trực tiếp có xác thực JWT',
-                ]}
-              />
-            }
-          />
+          <Route path="sops" element={<SopDocumentsPage />} />
           <Route
             path="tickets"
             element={
