@@ -1,0 +1,402 @@
+[
+  {
+    "id": "QA-01",
+    "category": "explicit_error_code",
+    "question": "How should operators resolve error code E-101 Feeder Jam on the SMT pick and place machine?",
+    "expected_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+    "expected_keywords": ["E-101", "Feeder Jam", "sprocket"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-02",
+    "category": "explicit_error_code",
+    "question": "What is the corrective action for E-104 Nozzle Vacuum Drop below -65 kPa?",
+    "expected_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+    "expected_keywords": ["E-104", "Nozzle Vacuum Drop", "IPA"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-03",
+    "category": "explicit_error_code",
+    "question": "How do technicians troubleshoot E-112 Fiducial Recognition Failed on SMT mounter?",
+    "expected_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+    "expected_keywords": ["E-112", "Fiducial", "Mark 1"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-04",
+    "category": "explicit_error_code",
+    "question": "What causes E-205 Component Pick Offset and how should pickup height be adjusted?",
+    "expected_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+    "expected_keywords": ["E-205", "Component Pick Offset", "tension"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-05",
+    "category": "explicit_error_code",
+    "question": "May bao loi E-204 Feeder Jam / Pickup Reject (>1.2 Nm) thi xu ly tung buoc the nao?",
+    "expected_file": "SOP_FEEDER_004_Tape_And_Reel_Setup_Guide.pdf",
+    "expected_keywords": ["E-204", "Feeder Jam", "1.2 Nm"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-06",
+    "category": "explicit_error_code",
+    "question": "How to fix alarm code E-201 Feeder ID Comm Error caused by dirty gold contact pins?",
+    "expected_file": "SOP_FEEDER_004_Tape_And_Reel_Setup_Guide.pdf",
+    "expected_keywords": ["E-201", "Feeder ID Comm Error", "IPA"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-07",
+    "category": "explicit_error_code",
+    "question": "What corrective steps apply to E-208 Component Pitch Offset on 0201/0402 reels?",
+    "expected_file": "SOP_FEEDER_004_Tape_And_Reel_Setup_Guide.pdf",
+    "expected_keywords": ["E-208", "Component Pitch Offset", "2mm"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-08",
+    "category": "explicit_error_code",
+    "question": "What is the IPC Class 3 disposition for PCB-D01 Pad Oxidation on bare boards?",
+    "expected_file": "SOP_PCB_005_Bare_Board_Cleanliness_And_Inspection.pdf",
+    "expected_keywords": ["PCB-D01", "Pad Oxidation", "10x"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-09",
+    "category": "explicit_error_code",
+    "question": "What flatness standard and baking disposition apply to PCB-D02 Substrate Warpage?",
+    "expected_file": "SOP_PCB_005_Bare_Board_Cleanliness_And_Inspection.pdf",
+    "expected_keywords": ["PCB-D02", "Substrate Warpage", "0.75%"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-10",
+    "category": "explicit_error_code",
+    "question": "What tolerance and rejection action are defined for PCB-D03 Fiducial Scratch?",
+    "expected_file": "SOP_PCB_005_Bare_Board_Cleanliness_And_Inspection.pdf",
+    "expected_keywords": ["PCB-D03", "Fiducial Scratch", "1.0mm"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-11",
+    "category": "explicit_error_code",
+    "question": "How to resolve stencil printer alarm SP-101 Squeegee Pressure Fault?",
+    "expected_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+    "expected_keywords": ["SP-101", "Squeegee Pressure", "MPa"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-12",
+    "category": "explicit_error_code",
+    "question": "What steps fix SP-105 Vision Alignment Offset exceeding +/- 0.025 mm?",
+    "expected_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+    "expected_keywords": ["SP-105", "Vision Alignment", "0.025"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-13",
+    "category": "explicit_error_code",
+    "question": "How to remediate SP-203 Solder Paste Bridging / Slump on fine-pitch QFP/BGA pads?",
+    "expected_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+    "expected_keywords": ["SP-203", "Bridging", "Dry-Vacuum"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-14",
+    "category": "explicit_error_code",
+    "question": "What immediate containment and fix are required for ESD-01 Wrist Strap High-Z alarm?",
+    "expected_file": "SOP_ESD_007_Electrostatic_Discharge_Control.pdf",
+    "expected_keywords": ["ESD-01", "Wrist Strap", "35 MOhm"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-15",
+    "category": "explicit_error_code",
+    "question": "What operator actions are required when 3D SPI triggers SPI-301 Insufficient Volume Alert?",
+    "expected_file": "SOP_SPI_008_3D_Solder_Paste_Inspection.pdf",
+    "expected_keywords": ["SPI-301", "70%", "Cpk"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-16",
+    "category": "descriptive_symptom",
+    "question": "What causes Tombstoning (Manhattan Effect) during reflow soldering and how to remediate it?",
+    "expected_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+    "expected_keywords": ["Tombstoning", "Soak Zone", "0.05mm"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-17",
+    "category": "descriptive_symptom",
+    "question": "How do you prevent Solder Balling and Beading defects under passive 0603/0402 components?",
+    "expected_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+    "expected_keywords": ["Solder Balling", "0.22 kg/cm", "preheat"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-18",
+    "category": "descriptive_symptom",
+    "question": "What corrective steps fix Solder Bridging short circuits after reflow soldering?",
+    "expected_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+    "expected_keywords": ["Solder Bridging", "wipe", "8 hours"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-19",
+    "category": "descriptive_symptom",
+    "question": "How can Voiding in BGA/QFN above 25% area be reduced in convection reflow?",
+    "expected_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+    "expected_keywords": ["Voiding", "25%", "500 ppm"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-20",
+    "category": "descriptive_symptom",
+    "question": "What are the SAC305 4-stage thermal profile soak, peak temperature, and TAL targets?",
+    "expected_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+    "expected_keywords": ["SAC305", "238", "TAL"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-21",
+    "category": "descriptive_symptom",
+    "question": "How do you select temperature wave profiles on the T962A Infrared IC Heater reflow oven?",
+    "expected_file": "T962A_Infrared_Reflow_Oven_Official_Manual.pdf",
+    "expected_keywords": ["T962A", "wave"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-22",
+    "category": "descriptive_symptom",
+    "question": "What guidelines does NXP AN10365 give for surface mount reflow soldering and component handling?",
+    "expected_file": "NXP_AN10365_Surface_Mount_Reflow_Soldering.pdf",
+    "expected_keywords": ["AN10365", "reflow", "soldering"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-23",
+    "category": "descriptive_symptom",
+    "question": "What PCB attachment and solder paste stencil design practices are recommended for QFN and SON packages in SLUA271C?",
+    "expected_file": "TI_SLUA271C_QFN_SON_PCB_Attachment_Guidelines.pdf",
+    "expected_keywords": ["QFN", "SON"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-24",
+    "category": "descriptive_symptom",
+    "question": "How should vias and copper planes connect to the thermal pad for QFN layout in SLOA122?",
+    "expected_file": "TI_SLOA122_QFN_Layout_And_Assembly_Guidelines.pdf",
+    "expected_keywords": ["QFN", "thermal"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-25",
+    "category": "descriptive_symptom",
+    "question": "What nFBGA packaging background and board layout guidelines are documented in SPRAA99?",
+    "expected_file": "TI_SPRAA99_BGA_SMT_Guidelines.pdf",
+    "expected_keywords": ["nFBGA"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-26",
+    "category": "descriptive_symptom",
+    "question": "How does the DVQI AI system perform automated visual inspection and component detection on PCBA images?",
+    "expected_file": "Research_Paper_SMT_Inspection_DVQI_2312.09232.pdf",
+    "expected_keywords": ["DVQI", "PCBA"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-27",
+    "category": "descriptive_symptom",
+    "question": "How is data-centric machine learning applied on Solder Paste Inspection features to detect PCB manufacturing defects?",
+    "expected_file": "Research_Paper_SPI_PCB_Defect_Detection_2309.03113.pdf",
+    "expected_keywords": ["Solder Paste Inspection", "PCB"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-28",
+    "category": "descriptive_symptom",
+    "question": "What are the IPC-A-610 Class 3 post-reflow AOI lateral overhang and minimum solder fillet criteria?",
+    "expected_file": "SOP_AOI_003_Automated_Optical_Inspection_Standards.pdf",
+    "expected_keywords": ["IPC-A-610", "25%", "50%"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-29",
+    "category": "safety_maintenance",
+    "question": "What are the SMT cleanroom ESD wrist strap resistance limits and PPE requirements?",
+    "expected_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+    "expected_keywords": ["ESD", "0.75M", "35M"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-30",
+    "category": "safety_maintenance",
+    "question": "What is the shift handover and weekly Kluber NCA 52 lubrication maintenance on Pick and Place machines?",
+    "expected_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+    "expected_keywords": ["Kluber", "0.50", "ATC"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-31",
+    "category": "safety_maintenance",
+    "question": "When must AOI operators trigger emergency line shutdown and quarantine panels in the Yellow Review Bin?",
+    "expected_file": "SOP_AOI_003_Automated_Optical_Inspection_Standards.pdf",
+    "expected_keywords": ["3 consecutive", "0.15%", "Quarantine"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-32",
+    "category": "safety_maintenance",
+    "question": "What are the feeder monthly calibration tolerance and ESD safety precautions during feeder handling?",
+    "expected_file": "SOP_FEEDER_004_Tape_And_Reel_Setup_Guide.pdf",
+    "expected_keywords": ["0.03mm", "Kluber", "RUN"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-33",
+    "category": "safety_maintenance",
+    "question": "What pre-baking temperature and nitrogen dry cabinet humidity are required for bare PCBs exposed over 72 hours?",
+    "expected_file": "SOP_PCB_005_Bare_Board_Cleanliness_And_Inspection.pdf",
+    "expected_keywords": ["72 hours", "105C", "5%"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-34",
+    "category": "safety_maintenance",
+    "question": "How long must refrigerated solder paste thaw before use and what is its maximum stencil open-time?",
+    "expected_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+    "expected_keywords": ["4 hours", "22C", "8 hours"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-35",
+    "category": "safety_maintenance",
+    "question": "What squeegee force window, zero print gap, and under-stencil IPA wipe schedule apply to stencil printing?",
+    "expected_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+    "expected_keywords": ["0.00 mm", "4.5", "IPA"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-36",
+    "category": "safety_maintenance",
+    "question": "What are the ionizer offset balance, discharge decay time, and EPA ambient relative humidity limits?",
+    "expected_file": "SOP_ESD_007_Electrostatic_Discharge_Control.pdf",
+    "expected_keywords": ["35 V", "5.0", "40% RH"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-37",
+    "category": "safety_maintenance",
+    "question": "How should staff handle ESD-02 ionizer drift and ESD-03 low EPA humidity alarms?",
+    "expected_file": "SOP_ESD_007_Electrostatic_Discharge_Control.pdf",
+    "expected_keywords": ["ESD-02", "ESD-03", "CPM"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-38",
+    "category": "safety_maintenance",
+    "question": "What are the J-STD-033D Humidity Indicator Card HIC inspection and dry-baking recovery procedures for MSL reels?",
+    "expected_file": "SOP_ESD_007_Electrostatic_Discharge_Control.pdf",
+    "expected_keywords": ["J-STD-033D", "HIC", "125C"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-39",
+    "category": "safety_maintenance",
+    "question": "How is the Parmi SIGMA X 3D SPI calibrated with the 100 um step-height block and linked for closed-loop feedback?",
+    "expected_file": "SOP_SPI_008_3D_Solder_Paste_Inspection.pdf",
+    "expected_keywords": ["SIGMA", "100 um", "Closed-Loop"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-40",
+    "category": "safety_maintenance",
+    "question": "What escalation applies to SPI-302 Excessive Volume and SPI-305 Consecutive Pad Offset, and what is the weekly GR&R target?",
+    "expected_file": "SOP_SPI_008_3D_Solder_Paste_Inspection.pdf",
+    "expected_keywords": ["SPI-302", "SPI-305", "GR&R"],
+    "expected_refusal": false
+  },
+  {
+    "id": "QA-41",
+    "category": "out_of_domain",
+    "question": "How do I repair nonexistent alarm code E-999 flux capacitor overload?",
+    "expected_file": null,
+    "expected_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "QA-42",
+    "category": "out_of_domain",
+    "question": "What is the recommended engine oil viscosity and radiator coolant flush schedule for a diesel freight truck?",
+    "expected_file": null,
+    "expected_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "QA-43",
+    "category": "out_of_domain",
+    "question": "Give me a traditional recipe to simmer beef pho broth with star anise and cinnamon.",
+    "expected_file": null,
+    "expected_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "QA-44",
+    "category": "out_of_domain",
+    "question": "How does the human resources department calculate overtime payroll and annual paid leave days?",
+    "expected_file": null,
+    "expected_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "QA-45",
+    "category": "out_of_domain",
+    "question": "What is tomorrow's weather forecast and rainfall probability in Da Nang?",
+    "expected_file": null,
+    "expected_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "QA-46",
+    "category": "out_of_domain",
+    "question": "How can I fix a Kubernetes pod CrashLoopBackOff error in an AWS EKS cluster?",
+    "expected_file": null,
+    "expected_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "QA-47",
+    "category": "out_of_domain",
+    "question": "Which stock market RSI and MACD crossover strategy yields the highest forex return?",
+    "expected_file": null,
+    "expected_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "QA-48",
+    "category": "out_of_domain",
+    "question": "How do you descale the brass boiler valve of a commercial espresso coffee maker?",
+    "expected_file": null,
+    "expected_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "QA-49",
+    "category": "out_of_domain",
+    "question": "What safety shutdown steps apply to ALM-888 nuclear reactor steam turbine overspeed?",
+    "expected_file": null,
+    "expected_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "QA-50",
+    "category": "out_of_domain",
+    "question": "What cement-to-gravel concrete mixing ratio is used for residential house foundations?",
+    "expected_file": null,
+    "expected_keywords": [],
+    "expected_refusal": true
+  }
+]

@@ -1,0 +1,944 @@
+{
+  "mode": "offline",
+  "dataset_size": 50,
+  "corpus": {
+    "pdf_count": 15,
+    "chunk_count": 642
+  },
+  "metrics": {
+    "in_domain_total": 40,
+    "in_domain_doc_recall_at_k": 0.95,
+    "context_recall_at_k": 0.95,
+    "error_code_exact_hit_rate": 1.0,
+    "out_of_domain_total": 10,
+    "out_of_domain_refusal_accuracy": 1.0,
+    "latency_mean_ms": 13.78,
+    "latency_p50_ms": 2.92,
+    "latency_p95_ms": 36.21
+  },
+  "by_category": {
+    "explicit_error_code": {
+      "total": 15,
+      "passed": 15,
+      "accuracy": 1.0
+    },
+    "descriptive_symptom": {
+      "total": 13,
+      "passed": 11,
+      "accuracy": 0.8462
+    },
+    "safety_maintenance": {
+      "total": 12,
+      "passed": 12,
+      "accuracy": 1.0
+    },
+    "out_of_domain": {
+      "total": 10,
+      "passed": 10,
+      "accuracy": 1.0
+    }
+  },
+  "items": [
+    {
+      "id": "QA-01",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+      "retrieved_top_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "E-101",
+        "Feeder Jam",
+        "sprocket"
+      ],
+      "expected_keywords": [
+        "E-101",
+        "Feeder Jam",
+        "sprocket"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 65.35,
+      "passed": true
+    },
+    {
+      "id": "QA-02",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+      "retrieved_top_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "E-104",
+        "IPA"
+      ],
+      "expected_keywords": [
+        "E-104",
+        "Nozzle Vacuum Drop",
+        "IPA"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 36.32,
+      "passed": true
+    },
+    {
+      "id": "QA-03",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+      "retrieved_top_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "E-112",
+        "Fiducial",
+        "Mark 1"
+      ],
+      "expected_keywords": [
+        "E-112",
+        "Fiducial",
+        "Mark 1"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 27.56,
+      "passed": true
+    },
+    {
+      "id": "QA-04",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+      "retrieved_top_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "E-205",
+        "tension"
+      ],
+      "expected_keywords": [
+        "E-205",
+        "Component Pick Offset",
+        "tension"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 25.95,
+      "passed": true
+    },
+    {
+      "id": "QA-05",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_FEEDER_004_Tape_And_Reel_Setup_Guide.pdf",
+      "retrieved_top_file": "SOP_FEEDER_004_Tape_And_Reel_Setup_Guide.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "E-204",
+        "Feeder Jam",
+        "1.2 Nm"
+      ],
+      "expected_keywords": [
+        "E-204",
+        "Feeder Jam",
+        "1.2 Nm"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 29.13,
+      "passed": true
+    },
+    {
+      "id": "QA-06",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_FEEDER_004_Tape_And_Reel_Setup_Guide.pdf",
+      "retrieved_top_file": "SOP_FEEDER_004_Tape_And_Reel_Setup_Guide.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "E-201",
+        "IPA"
+      ],
+      "expected_keywords": [
+        "E-201",
+        "Feeder ID Comm Error",
+        "IPA"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 28.23,
+      "passed": true
+    },
+    {
+      "id": "QA-07",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_FEEDER_004_Tape_And_Reel_Setup_Guide.pdf",
+      "retrieved_top_file": "SOP_FEEDER_004_Tape_And_Reel_Setup_Guide.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "E-208",
+        "2mm"
+      ],
+      "expected_keywords": [
+        "E-208",
+        "Component Pitch Offset",
+        "2mm"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 26.12,
+      "passed": true
+    },
+    {
+      "id": "QA-08",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_PCB_005_Bare_Board_Cleanliness_And_Inspection.pdf",
+      "retrieved_top_file": "SOP_PCB_005_Bare_Board_Cleanliness_And_Inspection.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "PCB-D01",
+        "Pad Oxidation",
+        "10x"
+      ],
+      "expected_keywords": [
+        "PCB-D01",
+        "Pad Oxidation",
+        "10x"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 24.24,
+      "passed": true
+    },
+    {
+      "id": "QA-09",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_PCB_005_Bare_Board_Cleanliness_And_Inspection.pdf",
+      "retrieved_top_file": "SOP_PCB_005_Bare_Board_Cleanliness_And_Inspection.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "PCB-D02",
+        "0.75%"
+      ],
+      "expected_keywords": [
+        "PCB-D02",
+        "Substrate Warpage",
+        "0.75%"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 24.91,
+      "passed": true
+    },
+    {
+      "id": "QA-10",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_PCB_005_Bare_Board_Cleanliness_And_Inspection.pdf",
+      "retrieved_top_file": "SOP_PCB_005_Bare_Board_Cleanliness_And_Inspection.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "PCB-D03",
+        "Fiducial Scratch",
+        "1.0mm"
+      ],
+      "expected_keywords": [
+        "PCB-D03",
+        "Fiducial Scratch",
+        "1.0mm"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 25.1,
+      "passed": true
+    },
+    {
+      "id": "QA-11",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+      "retrieved_top_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "SP-101",
+        "Squeegee Pressure",
+        "MPa"
+      ],
+      "expected_keywords": [
+        "SP-101",
+        "Squeegee Pressure",
+        "MPa"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 32.74,
+      "passed": true
+    },
+    {
+      "id": "QA-12",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+      "retrieved_top_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "SP-105",
+        "0.025"
+      ],
+      "expected_keywords": [
+        "SP-105",
+        "Vision Alignment",
+        "0.025"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 28.89,
+      "passed": true
+    },
+    {
+      "id": "QA-13",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+      "retrieved_top_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "SP-203",
+        "Bridging",
+        "Dry-Vacuum"
+      ],
+      "expected_keywords": [
+        "SP-203",
+        "Bridging",
+        "Dry-Vacuum"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 26.99,
+      "passed": true
+    },
+    {
+      "id": "QA-14",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_ESD_007_Electrostatic_Discharge_Control.pdf",
+      "retrieved_top_file": "SOP_ESD_007_Electrostatic_Discharge_Control.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "ESD-01",
+        "Wrist Strap",
+        "35 MOhm"
+      ],
+      "expected_keywords": [
+        "ESD-01",
+        "Wrist Strap",
+        "35 MOhm"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 25.3,
+      "passed": true
+    },
+    {
+      "id": "QA-15",
+      "category": "explicit_error_code",
+      "expected_file": "SOP_SPI_008_3D_Solder_Paste_Inspection.pdf",
+      "retrieved_top_file": "SOP_SPI_008_3D_Solder_Paste_Inspection.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "SPI-301",
+        "70%",
+        "Cpk"
+      ],
+      "expected_keywords": [
+        "SPI-301",
+        "70%",
+        "Cpk"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 25.93,
+      "passed": true
+    },
+    {
+      "id": "QA-16",
+      "category": "descriptive_symptom",
+      "expected_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+      "retrieved_top_file": "NXP_AN10365_Surface_Mount_Reflow_Soldering.pdf",
+      "doc_hit": false,
+      "matched_keywords": [],
+      "expected_keywords": [
+        "Tombstoning",
+        "Soak Zone",
+        "0.05mm"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.2132,
+      "latency_ms": 3.01,
+      "passed": false
+    },
+    {
+      "id": "QA-17",
+      "category": "descriptive_symptom",
+      "expected_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+      "retrieved_top_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "Solder Balling",
+        "0.22 kg/cm",
+        "preheat"
+      ],
+      "expected_keywords": [
+        "Solder Balling",
+        "0.22 kg/cm",
+        "preheat"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.2802,
+      "latency_ms": 2.86,
+      "passed": true
+    },
+    {
+      "id": "QA-18",
+      "category": "descriptive_symptom",
+      "expected_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+      "retrieved_top_file": "NXP_AN10365_Surface_Mount_Reflow_Soldering.pdf",
+      "doc_hit": false,
+      "matched_keywords": [],
+      "expected_keywords": [
+        "Solder Bridging",
+        "wipe",
+        "8 hours"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.25,
+      "latency_ms": 2.07,
+      "passed": false
+    },
+    {
+      "id": "QA-19",
+      "category": "descriptive_symptom",
+      "expected_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+      "retrieved_top_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "Voiding",
+        "25%",
+        "500 ppm"
+      ],
+      "expected_keywords": [
+        "Voiding",
+        "25%",
+        "500 ppm"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.302,
+      "latency_ms": 2.31,
+      "passed": true
+    },
+    {
+      "id": "QA-20",
+      "category": "descriptive_symptom",
+      "expected_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+      "retrieved_top_file": "SOP_REFLOW_002_Reflow_Soldering_Defects_Remedies.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "SAC305",
+        "238",
+        "TAL"
+      ],
+      "expected_keywords": [
+        "SAC305",
+        "238",
+        "TAL"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.3246,
+      "latency_ms": 2.08,
+      "passed": true
+    },
+    {
+      "id": "QA-21",
+      "category": "descriptive_symptom",
+      "expected_file": "T962A_Infrared_Reflow_Oven_Official_Manual.pdf",
+      "retrieved_top_file": "T962A_Infrared_Reflow_Oven_Official_Manual.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "T962A",
+        "wave"
+      ],
+      "expected_keywords": [
+        "T962A",
+        "wave"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.4454,
+      "latency_ms": 2.74,
+      "passed": true
+    },
+    {
+      "id": "QA-22",
+      "category": "descriptive_symptom",
+      "expected_file": "NXP_AN10365_Surface_Mount_Reflow_Soldering.pdf",
+      "retrieved_top_file": "NXP_AN10365_Surface_Mount_Reflow_Soldering.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "AN10365",
+        "reflow",
+        "soldering"
+      ],
+      "expected_keywords": [
+        "AN10365",
+        "reflow",
+        "soldering"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.8807,
+      "latency_ms": 2.34,
+      "passed": true
+    },
+    {
+      "id": "QA-23",
+      "category": "descriptive_symptom",
+      "expected_file": "TI_SLUA271C_QFN_SON_PCB_Attachment_Guidelines.pdf",
+      "retrieved_top_file": "TI_SLUA271C_QFN_SON_PCB_Attachment_Guidelines.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "QFN",
+        "SON"
+      ],
+      "expected_keywords": [
+        "QFN",
+        "SON"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.4297,
+      "latency_ms": 2.16,
+      "passed": true
+    },
+    {
+      "id": "QA-24",
+      "category": "descriptive_symptom",
+      "expected_file": "TI_SLOA122_QFN_Layout_And_Assembly_Guidelines.pdf",
+      "retrieved_top_file": "TI_SLOA122_QFN_Layout_And_Assembly_Guidelines.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "QFN",
+        "thermal"
+      ],
+      "expected_keywords": [
+        "QFN",
+        "thermal"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.3651,
+      "latency_ms": 1.92,
+      "passed": true
+    },
+    {
+      "id": "QA-25",
+      "category": "descriptive_symptom",
+      "expected_file": "TI_SPRAA99_BGA_SMT_Guidelines.pdf",
+      "retrieved_top_file": "TI_SPRAA99_BGA_SMT_Guidelines.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "nFBGA"
+      ],
+      "expected_keywords": [
+        "nFBGA"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.2515,
+      "latency_ms": 2.34,
+      "passed": true
+    },
+    {
+      "id": "QA-26",
+      "category": "descriptive_symptom",
+      "expected_file": "Research_Paper_SMT_Inspection_DVQI_2312.09232.pdf",
+      "retrieved_top_file": "Research_Paper_SMT_Inspection_DVQI_2312.09232.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "DVQI",
+        "PCBA"
+      ],
+      "expected_keywords": [
+        "DVQI",
+        "PCBA"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.2345,
+      "latency_ms": 2.06,
+      "passed": true
+    },
+    {
+      "id": "QA-27",
+      "category": "descriptive_symptom",
+      "expected_file": "Research_Paper_SPI_PCB_Defect_Detection_2309.03113.pdf",
+      "retrieved_top_file": "Research_Paper_SPI_PCB_Defect_Detection_2309.03113.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "Solder Paste Inspection",
+        "PCB"
+      ],
+      "expected_keywords": [
+        "Solder Paste Inspection",
+        "PCB"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.5715,
+      "latency_ms": 1.93,
+      "passed": true
+    },
+    {
+      "id": "QA-28",
+      "category": "descriptive_symptom",
+      "expected_file": "SOP_AOI_003_Automated_Optical_Inspection_Standards.pdf",
+      "retrieved_top_file": "SOP_AOI_003_Automated_Optical_Inspection_Standards.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "IPC-A-610",
+        "25%",
+        "50%"
+      ],
+      "expected_keywords": [
+        "IPC-A-610",
+        "25%",
+        "50%"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 22.79,
+      "passed": true
+    },
+    {
+      "id": "QA-29",
+      "category": "safety_maintenance",
+      "expected_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+      "retrieved_top_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "ESD",
+        "0.75M",
+        "35M"
+      ],
+      "expected_keywords": [
+        "ESD",
+        "0.75M",
+        "35M"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.2708,
+      "latency_ms": 4.35,
+      "passed": true
+    },
+    {
+      "id": "QA-30",
+      "category": "safety_maintenance",
+      "expected_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+      "retrieved_top_file": "SOP_SMT_001_Pick_And_Place_Machine_Troubleshooting.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "Kluber",
+        "0.50",
+        "ATC"
+      ],
+      "expected_keywords": [
+        "Kluber",
+        "0.50",
+        "ATC"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.345,
+      "latency_ms": 2.31,
+      "passed": true
+    },
+    {
+      "id": "QA-31",
+      "category": "safety_maintenance",
+      "expected_file": "SOP_AOI_003_Automated_Optical_Inspection_Standards.pdf",
+      "retrieved_top_file": "SOP_AOI_003_Automated_Optical_Inspection_Standards.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "3 consecutive",
+        "0.15%",
+        "Quarantine"
+      ],
+      "expected_keywords": [
+        "3 consecutive",
+        "0.15%",
+        "Quarantine"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.3267,
+      "latency_ms": 2.46,
+      "passed": true
+    },
+    {
+      "id": "QA-32",
+      "category": "safety_maintenance",
+      "expected_file": "SOP_FEEDER_004_Tape_And_Reel_Setup_Guide.pdf",
+      "retrieved_top_file": "SOP_FEEDER_004_Tape_And_Reel_Setup_Guide.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "0.03mm",
+        "Kluber",
+        "RUN"
+      ],
+      "expected_keywords": [
+        "0.03mm",
+        "Kluber",
+        "RUN"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.2163,
+      "latency_ms": 1.91,
+      "passed": true
+    },
+    {
+      "id": "QA-33",
+      "category": "safety_maintenance",
+      "expected_file": "SOP_PCB_005_Bare_Board_Cleanliness_And_Inspection.pdf",
+      "retrieved_top_file": "SOP_PCB_005_Bare_Board_Cleanliness_And_Inspection.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "72 hours",
+        "105C",
+        "5%"
+      ],
+      "expected_keywords": [
+        "72 hours",
+        "105C",
+        "5%"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.4113,
+      "latency_ms": 2.01,
+      "passed": true
+    },
+    {
+      "id": "QA-34",
+      "category": "safety_maintenance",
+      "expected_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+      "retrieved_top_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "4 hours",
+        "22C",
+        "8 hours"
+      ],
+      "expected_keywords": [
+        "4 hours",
+        "22C",
+        "8 hours"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.2494,
+      "latency_ms": 2.26,
+      "passed": true
+    },
+    {
+      "id": "QA-35",
+      "category": "safety_maintenance",
+      "expected_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+      "retrieved_top_file": "SOP_PRINTER_006_Stencil_Solder_Paste_Printing.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "0.00 mm",
+        "4.5",
+        "IPA"
+      ],
+      "expected_keywords": [
+        "0.00 mm",
+        "4.5",
+        "IPA"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.3094,
+      "latency_ms": 2.68,
+      "passed": true
+    },
+    {
+      "id": "QA-36",
+      "category": "safety_maintenance",
+      "expected_file": "SOP_ESD_007_Electrostatic_Discharge_Control.pdf",
+      "retrieved_top_file": "SOP_ESD_007_Electrostatic_Discharge_Control.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "35 V",
+        "5.0",
+        "40% RH"
+      ],
+      "expected_keywords": [
+        "35 V",
+        "5.0",
+        "40% RH"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.2542,
+      "latency_ms": 2.04,
+      "passed": true
+    },
+    {
+      "id": "QA-37",
+      "category": "safety_maintenance",
+      "expected_file": "SOP_ESD_007_Electrostatic_Discharge_Control.pdf",
+      "retrieved_top_file": "SOP_ESD_007_Electrostatic_Discharge_Control.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "ESD-02",
+        "ESD-03",
+        "CPM"
+      ],
+      "expected_keywords": [
+        "ESD-02",
+        "ESD-03",
+        "CPM"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 39.96,
+      "passed": true
+    },
+    {
+      "id": "QA-38",
+      "category": "safety_maintenance",
+      "expected_file": "SOP_ESD_007_Electrostatic_Discharge_Control.pdf",
+      "retrieved_top_file": "SOP_ESD_007_Electrostatic_Discharge_Control.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "J-STD-033D",
+        "HIC",
+        "125C"
+      ],
+      "expected_keywords": [
+        "J-STD-033D",
+        "HIC",
+        "125C"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.3131,
+      "latency_ms": 5.92,
+      "passed": true
+    },
+    {
+      "id": "QA-39",
+      "category": "safety_maintenance",
+      "expected_file": "SOP_SPI_008_3D_Solder_Paste_Inspection.pdf",
+      "retrieved_top_file": "SOP_SPI_008_3D_Solder_Paste_Inspection.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "SIGMA",
+        "100 um",
+        "Closed-Loop"
+      ],
+      "expected_keywords": [
+        "SIGMA",
+        "100 um",
+        "Closed-Loop"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.5164,
+      "latency_ms": 4.54,
+      "passed": true
+    },
+    {
+      "id": "QA-40",
+      "category": "safety_maintenance",
+      "expected_file": "SOP_SPI_008_3D_Solder_Paste_Inspection.pdf",
+      "retrieved_top_file": "SOP_SPI_008_3D_Solder_Paste_Inspection.pdf",
+      "doc_hit": true,
+      "matched_keywords": [
+        "SPI-302",
+        "SPI-305"
+      ],
+      "expected_keywords": [
+        "SPI-302",
+        "SPI-305",
+        "GR&R"
+      ],
+      "actual_refusal": false,
+      "top_score": 0.85,
+      "latency_ms": 35.58,
+      "passed": true
+    },
+    {
+      "id": "QA-41",
+      "category": "out_of_domain",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "top_score": 0.1412,
+      "latency_ms": 36.08,
+      "passed": true
+    },
+    {
+      "id": "QA-42",
+      "category": "out_of_domain",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "top_score": 0.1188,
+      "latency_ms": 2.97,
+      "passed": true
+    },
+    {
+      "id": "QA-43",
+      "category": "out_of_domain",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "top_score": 0.1429,
+      "latency_ms": 2.45,
+      "passed": true
+    },
+    {
+      "id": "QA-44",
+      "category": "out_of_domain",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "top_score": 0.1414,
+      "latency_ms": 2.02,
+      "passed": true
+    },
+    {
+      "id": "QA-45",
+      "category": "out_of_domain",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "top_score": 0.1195,
+      "latency_ms": 2.11,
+      "passed": true
+    },
+    {
+      "id": "QA-46",
+      "category": "out_of_domain",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "top_score": 0.1286,
+      "latency_ms": 2.58,
+      "passed": true
+    },
+    {
+      "id": "QA-47",
+      "category": "out_of_domain",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "top_score": 0.1414,
+      "latency_ms": 2.23,
+      "passed": true
+    },
+    {
+      "id": "QA-48",
+      "category": "out_of_domain",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "top_score": 0.1667,
+      "latency_ms": 2.38,
+      "passed": true
+    },
+    {
+      "id": "QA-49",
+      "category": "out_of_domain",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "top_score": 0.1774,
+      "latency_ms": 24.06,
+      "passed": true
+    },
+    {
+      "id": "QA-50",
+      "category": "out_of_domain",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "top_score": 0.1544,
+      "latency_ms": 2.84,
+      "passed": true
+    }
+  ]
+}

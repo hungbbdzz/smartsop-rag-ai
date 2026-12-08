@@ -10,9 +10,9 @@ from app.rag.vector_store import VectorStoreService, get_vector_store
 
 logger = logging.getLogger("smartsop.rag.retriever")
 
-# Nhận diện mã lỗi & mã khuyết tật công nghiệp (E-204, ALM-03, ERR-12, T-102, A-105, R-088, PCB-D02...)
+# Nhận diện mã lỗi & mã khuyết tật công nghiệp (E-204, ALM-03, ERR-12, SP-203, ESD-01, SPI-301, PCB-D02...)
 ERROR_CODE_PATTERN = re.compile(
-    r"\b(?:E|ALM|ERR|T|A|R)-\d{2,4}\b|\bPCB-D\d{2,3}\b",
+    r"\b(?:E|ALM|ERR|T|A|R|SP|ESD|SPI)-\d{2,4}\b|\bPCB-D\d{2,3}\b",
     re.IGNORECASE,
 )
 
