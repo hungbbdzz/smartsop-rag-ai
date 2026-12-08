@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
-import { Sliders } from 'lucide-react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppShell } from './components/layout/AppShell';
+import { AdminPage } from './pages/AdminPage';
 import { ChatPage } from './pages/ChatPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
-import { PlaceholderPage } from './pages/PlaceholderPage';
 import { SopDocumentsPage } from './pages/SopDocumentsPage';
 import { TicketsPage } from './pages/TicketsPage';
 import { useAuthStore } from './store/authStore';
@@ -50,18 +49,7 @@ export function App() {
             path="admin"
             element={
               <ProtectedRoute allowedRoles={['ADMIN']}>
-                <PlaceholderPage
-                  title="Quản trị Hệ thống, RBAC & Audit Logs"
-                  milestone="Sẵn sàng cho Milestone 4.4"
-                  description="Khu vực dành riêng cho System Admin để quản lý tài khoản nhân sự 4 vai trò, xem nhật ký truy vấn RAG AI và theo dõi tình trạng ChromaDB / LLM Provider."
-                  icon={Sliders}
-                  highlights={[
-                    'CRUD tài khoản nhân sự & phân vai trò RBAC',
-                    'Theo dõi System Status (DB, ChromaDB, LLM Provider)',
-                    'Tra cứu Chat Audit Logs kèm độ trễ TTFT & trích dẫn',
-                    'Quản lý dây chuyền sản xuất và danh mục máy trạm',
-                  ]}
-                />
+                <AdminPage />
               </ProtectedRoute>
             }
           />
