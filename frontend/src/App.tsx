@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { AlertTriangle, LayoutDashboard, Sliders } from 'lucide-react';
+import { LayoutDashboard, Sliders } from 'lucide-react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppShell } from './components/layout/AppShell';
@@ -7,6 +7,7 @@ import { ChatPage } from './pages/ChatPage';
 import { LoginPage } from './pages/LoginPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { SopDocumentsPage } from './pages/SopDocumentsPage';
+import { TicketsPage } from './pages/TicketsPage';
 import { useAuthStore } from './store/authStore';
 
 export function App() {
@@ -35,23 +36,7 @@ export function App() {
           <Route index element={<Navigate to="/chat" replace />} />
           <Route path="chat" element={<ChatPage />} />
           <Route path="sops" element={<SopDocumentsPage />} />
-          <Route
-            path="tickets"
-            element={
-              <PlaceholderPage
-                title="Phiếu Báo Sự cố & Gợi ý SOP Tự động"
-                milestone="Sẵn sàng cho Milestone 4.3"
-                description="Tạo và cập nhật vòng đời phiếu sự cố dây chuyền SMT (OPEN -> IN_PROGRESS -> RESOLVED -> CLOSED) kèm thẻ AI Auto-Suggest quy trình khắc phục ngay khi nhập mã lỗi."
-                icon={AlertTriangle}
-                highlights={[
-                  'Gợi ý SOP tức thì qua /incident_tickets/suggest-sop',
-                  'Kiểm soát chuyển trạng thái State Machine',
-                  'Tính toán tự động thời gian khắc phục MTTR',
-                  'Phân quyền thao tác theo vai trò vận hành',
-                ]}
-              />
-            }
-          />
+          <Route path="tickets" element={<TicketsPage />} />
           <Route
             path="dashboard"
             element={
