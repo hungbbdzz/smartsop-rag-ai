@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
-import { AlertTriangle, Bot, FileText, LayoutDashboard, Sliders } from 'lucide-react';
+import { AlertTriangle, FileText, LayoutDashboard, Sliders } from 'lucide-react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppShell } from './components/layout/AppShell';
+import { ChatPage } from './pages/ChatPage';
 import { LoginPage } from './pages/LoginPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { useAuthStore } from './store/authStore';
@@ -31,23 +32,7 @@ export function App() {
           }
         >
           <Route index element={<Navigate to="/chat" replace />} />
-          <Route
-            path="chat"
-            element={
-              <PlaceholderPage
-                title="Trợ lý Kỹ thuật RAG AI (SSE Streaming)"
-                milestone="Sẵn sàng cho Milestone 4.2"
-                description="Giao diện hội thoại theo thời gian thực kết nối /api/v1/chat/query qua SSE ReadableStream, hiển thị bảng Markdown mã lỗi, thẻ cảnh báo an toàn và modal xem file PDF tại đúng trang trích dẫn."
-                icon={Bot}
-                highlights={[
-                  'Streaming token thời gian thực qua ReadableStream',
-                  'Render bảng mã lỗi Markdown & GFM sắc nét',
-                  'Thẻ cảnh báo an toàn công nghiệp nổi bật',
-                  'Bấm vào nguồn trích dẫn mở PDF đúng trang',
-                ]}
-              />
-            }
-          />
+          <Route path="chat" element={<ChatPage />} />
           <Route
             path="sops"
             element={
