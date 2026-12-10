@@ -623,7 +623,7 @@ export function AdminPage() {
                                   ? 'Không thể tự khóa tài khoản Admin hiện tại'
                                   : `Bấm để ${u.is_active ? 'khóa' : 'mở khóa'} tài khoản ${u.username}`
                               }
-                              className={`px-2.5 py-1 rounded-full border text-[11px] font-mono font-semibold disabled:opacity-60 disabled:cursor-not-allowed ${
+                              className={`px-2.5 py-1 rounded-lg border text-[11px] font-mono font-semibold whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed ${
                                 u.is_active
                                   ? 'bg-emerald-950/80 border-emerald-500/40 text-emerald-300'
                                   : 'bg-rose-950/80 border-rose-500/40 text-rose-300'
@@ -851,7 +851,7 @@ export function AdminPage() {
                         <div className="space-y-1 flex-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
                             <span
-                              className={`px-2 py-0.5 rounded-full border font-semibold ${
+                              className={`px-2 py-0.5 rounded-lg border font-semibold whitespace-nowrap ${
                                 log.is_refused
                                   ? 'bg-amber-950/80 border-amber-500/40 text-amber-300'
                                   : 'bg-emerald-950/80 border-emerald-500/40 text-emerald-300'

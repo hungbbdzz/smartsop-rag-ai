@@ -174,7 +174,7 @@ export function ChatPage() {
               <div className="w-14 h-14 mx-auto rounded-2xl bg-sky-950/80 border border-brand-400/40 shadow-glow-cyan flex items-center justify-center text-brand-400">
                 <Bot className="w-7 h-7" />
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px] font-mono font-semibold">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px] font-mono font-semibold">
                 <Sparkles className="w-3 h-3" />
                 <span>Dual-Retrieval (Vector + Error Code Boost) • Anti-Hallucination</span>
               </div>

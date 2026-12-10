@@ -123,7 +123,7 @@ export function LoginPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full industrial-glass border border-emerald-500/30">
+          <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg industrial-glass border border-emerald-500/30">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -227,7 +227,7 @@ export function LoginPage() {
               </span>
 
               <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium border ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium border whitespace-nowrap ${
                   gatewayOnline === false
                     ? 'bg-rose-950/70 border-rose-500/40 text-rose-300'
                     : 'bg-emerald-950/70 border-emerald-500/40 text-emerald-400'

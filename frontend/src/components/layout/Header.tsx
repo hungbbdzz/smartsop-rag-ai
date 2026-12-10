@@ -93,14 +93,14 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
       <div className="flex items-center gap-2.5 flex-shrink-0">
         {roleMeta && (
           <span
-            className={`hidden md:inline-flex items-center px-2.5 py-1 rounded-full border text-[11px] font-mono font-semibold ${roleMeta.badgeClass}`}
+            className={`hidden md:inline-flex items-center px-2.5 py-1 rounded-lg border text-[11px] font-mono font-semibold whitespace-nowrap ${roleMeta.badgeClass}`}
           >
             {roleMeta.shortLabel}
           </span>
         )}
 
         <div
-          className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono font-semibold ${
+          className={`inline-flex items-center gap-2 px-3 py-1 rounded-lg border text-xs font-mono font-semibold whitespace-nowrap ${
             apiOnline === false
               ? 'bg-rose-950/70 border-rose-500/40 text-rose-300'
               : 'bg-emerald-950/70 border-emerald-500/40 text-emerald-300'

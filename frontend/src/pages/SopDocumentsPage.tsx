@@ -451,24 +451,24 @@ export function SopDocumentsPage() {
                           <div className="text-slate-500 italic">Dùng chung toàn xưởng</div>
                         )}
                         {machine && (
-                          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-[11px] text-cyan-300">
-                            <Cpu className="w-3 h-3" />
+                          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700 font-mono text-[11px] text-cyan-300 whitespace-nowrap">
+                            <Cpu className="w-3 h-3 flex-shrink-0" />
                             <span>{machine.machine_code}</span>
                           </div>
                         )}
                       </td>
 
-                      <td className="px-4 py-3.5 align-top font-mono">
+                      <td className="px-4 py-3.5 align-top font-mono whitespace-nowrap">
                         <div className="text-white font-semibold">{doc.page_count} trang</div>
                         <div className="text-slate-400 text-[11px] mt-0.5">
                           {doc.chunk_count} chunks
                         </div>
                       </td>
 
-                      <td className="px-4 py-3.5 align-top">
+                      <td className="px-4 py-3.5 align-top whitespace-nowrap">
                         <span
                           title={doc.ingestion_error || undefined}
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-mono font-semibold ${statusMeta.badgeClass}`}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-mono font-semibold whitespace-nowrap ${statusMeta.badgeClass}`}
                         >
                           {doc.ingestion_status === 'PROCESSING' && (
                             <Loader2 className="w-3 h-3 animate-spin" />
@@ -495,7 +495,7 @@ export function SopDocumentsPage() {
                                 initialPage: 1,
                               })
                             }
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-brand-600/20 border border-slate-700 hover:border-brand-400/60 text-sky-300 font-medium transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-brand-600/20 border border-slate-700 hover:border-brand-400/60 text-sky-300 font-medium transition-colors whitespace-nowrap"
                           >
                             <Eye className="w-3.5 h-3.5" />
                             <span>Xem PDF</span>
@@ -506,7 +506,7 @@ export function SopDocumentsPage() {
                               type="button"
                               disabled={ingestingId === doc.id}
                               onClick={() => void handleTriggerIngest(doc)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-950/60 border border-slate-700 hover:border-emerald-500/40 text-emerald-300 font-medium transition-colors disabled:opacity-50"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-950/60 border border-slate-700 hover:border-emerald-500/40 text-emerald-300 font-medium transition-colors disabled:opacity-50 whitespace-nowrap"
                               title="Kích hoạt bóc tách PDF và nạp lại vector ChromaDB"
                             >
                               {ingestingId === doc.id ? (

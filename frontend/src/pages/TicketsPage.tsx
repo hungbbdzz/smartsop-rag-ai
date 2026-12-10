@@ -477,12 +477,12 @@ export function TicketsPage() {
                         {ticket.error_code}
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded-full border text-[10px] font-mono font-semibold ${prioMeta.badgeClass}`}
+                        className={`px-2 py-0.5 rounded-lg border text-[10px] font-mono font-semibold whitespace-nowrap ${prioMeta.badgeClass}`}
                       >
                         {prioMeta.label}
                       </span>
                       <span
-                        className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-semibold ${statusMeta.badgeClass}`}
+                        className={`px-2.5 py-0.5 rounded-lg border text-[11px] font-mono font-semibold whitespace-nowrap ${statusMeta.badgeClass}`}
                       >
                         {statusMeta.label}
                       </span>
