@@ -135,6 +135,17 @@ npm run dev
 ```
 * Frontend Dev Server: `http://localhost:5173` (proxies `/api` and `/health` to `http://127.0.0.1:8000`)
 
+#### One-Command Shortcuts
+```powershell
+# Windows PowerShell (runs Backend + Frontend together)
+.\dev.ps1
+
+# Other targets: backend | frontend | migrate | test | eval
+.\dev.ps1 backend
+.\dev.ps1 test
+```
+On Linux/macOS/WSL, `Makefile` provides `make backend`, `make frontend`, `make migrate`, `make seed`, `make test`, `make eval`, and `make docker-up`.
+
 #### Seeded Demo Accounts
 | Role | Username | Password |
 | :--- | :--- | :--- |
