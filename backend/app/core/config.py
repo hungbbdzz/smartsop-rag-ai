@@ -43,11 +43,11 @@ class Settings(BaseSettings):
     # AI & LLM Settings
     LLM_PROVIDER: str = "gemini"  # "gemini" | "ollama"
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-1.5-flash"
+    GEMINI_MODEL: str = "gemini-2.5-flash"
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "qwen2.5:7b"
     EMBEDDING_MODEL_NAME: str = "BAAI/bge-m3"
-    SIMILARITY_THRESHOLD: float = 0.65
+    SIMILARITY_THRESHOLD: float = 0.56
 
     @field_validator("DATABASE_URL", mode="before")
     @classmethod
@@ -59,7 +59,7 @@ class Settings(BaseSettings):
         return v
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=str(BACKEND_DIR / ".env"),
         env_file_encoding="utf-8",
         extra="ignore"
     )
