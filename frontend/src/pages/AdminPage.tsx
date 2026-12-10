@@ -230,6 +230,11 @@ export function AdminPage() {
   };
 
   const handleToggleUserActive = async (target: User) => {
+    if (currentUser?.id === target.id) return;
+    const actionLabel = target.is_active ? 'khóa' : 'mở khóa';
+    if (!window.confirm(`Xác nhận ${actionLabel} tài khoản '@${target.username}'?`)) {
+      return;
+    }
     setError(null);
     setNotice(null);
     try {
@@ -590,11 +595,17 @@ export function AdminPage() {
                           <td className="px-4 py-3">
                             <select
                               aria-label={`Đổi vai trò của ${u.username}`}
+                              disabled={isSelf}
                               value={u.role}
                               onChange={(e) =>
                                 void handleRoleChange(u, e.target.value as UserRole)
                               }
-                              className={`bg-slate-900 border rounded-lg px-2 py-1 text-[11px] font-mono font-semibold ${roleMeta.badgeClass}`}
+                              title={
+                                isSelf
+                                  ? 'Không thể tự hạ quyền tài khoản Admin hiện tại'
+                                  : undefined
+                              }
+                              className={`bg-slate-900 border rounded-lg px-2 py-1 text-[11px] font-mono font-semibold disabled:opacity-60 disabled:cursor-not-allowed ${roleMeta.badgeClass}`}
                             >
                               <option value="ADMIN">ADMIN</option>
                               <option value="FACTORY_MANAGER">FACTORY_MANAGER</option>
@@ -605,8 +616,14 @@ export function AdminPage() {
                           <td className="px-4 py-3">
                             <button
                               type="button"
+                              disabled={isSelf}
                               onClick={() => void handleToggleUserActive(u)}
-                              className={`px-2.5 py-1 rounded-full border text-[11px] font-mono font-semibold ${
+                              title={
+                                isSelf
+                                  ? 'Không thể tự khóa tài khoản Admin hiện tại'
+                                  : `Bấm để ${u.is_active ? 'khóa' : 'mở khóa'} tài khoản ${u.username}`
+                              }
+                              className={`px-2.5 py-1 rounded-full border text-[11px] font-mono font-semibold disabled:opacity-60 disabled:cursor-not-allowed ${
                                 u.is_active
                                   ? 'bg-emerald-950/80 border-emerald-500/40 text-emerald-300'
                                   : 'bg-rose-950/80 border-rose-500/40 text-rose-300'

@@ -110,7 +110,20 @@ async def update_user(
     user_id: str,
     user_in: UserUpdate,
     db: AsyncSession = Depends(get_db),
+    current_admin: User = Depends(get_current_active_user),
 ):
+    if user_id == current_admin.id:
+        if user_in.is_active is False:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Quản trị viên không thể tự khóa tài khoản của chính mình",
+            )
+        if user_in.role is not None and user_in.role != UserRole.ADMIN:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Quản trị viên không thể tự hạ quyền của chính mình",
+            )
+
     stmt = select(User).where(User.id == user_id)
     result = await db.execute(stmt)
     user = result.scalar_one_or_none()

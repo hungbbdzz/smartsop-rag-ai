@@ -157,13 +157,29 @@ async def test_admin_update_and_delete_user():
         )
         admin_id = me_resp.json()["id"]
 
-        # 2. Thử xóa chính tài khoản Admin -> 400 Bad Request
+        # 2. Thử xóa, tự khóa hoặc tự hạ quyền chính tài khoản Admin -> 400 Bad Request
         resp_self_del = await client.delete(
             f"/api/v1/users/{admin_id}",
             headers={"Authorization": f"Bearer {admin_token}"},
         )
         assert resp_self_del.status_code == 400
         assert "không thể tự xóa" in resp_self_del.json()["detail"]
+
+        resp_self_lock = await client.patch(
+            f"/api/v1/users/{admin_id}",
+            json={"is_active": False},
+            headers={"Authorization": f"Bearer {admin_token}"},
+        )
+        assert resp_self_lock.status_code == 400
+        assert "không thể tự khóa" in resp_self_lock.json()["detail"]
+
+        resp_self_demote = await client.patch(
+            f"/api/v1/users/{admin_id}",
+            json={"role": "OPERATOR"},
+            headers={"Authorization": f"Bearer {admin_token}"},
+        )
+        assert resp_self_demote.status_code == 400
+        assert "không thể tự hạ quyền" in resp_self_demote.json()["detail"]
 
         # 3. Tạo một user tạm để test update & delete
         temp_user_resp = await client.post(
