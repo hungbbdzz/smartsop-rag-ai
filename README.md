@@ -5,7 +5,6 @@ SmartSOP AI is a full-stack FastAPI + React + RAG platform designed for electron
 * Architecture & Database Schema: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
 * Industrial SOP & Manual Dataset: [data/sops/README.md](./data/sops/README.md) (`15 PDFs` | `155 pages` | `97 Markdown tables` | `642 chunks`)
 * RAG Benchmark Report (50 Ground-Truth Q&A): [data/eval/benchmark_report.md](./data/eval/benchmark_report.md)
-* Interactive HTML UI Prototypes: [docs/ui-prototypes/index.html](./docs/ui-prototypes/index.html)
 
 ---
 
@@ -87,7 +86,7 @@ Evaluated across **50 curated ground-truth queries** spanning `explicit_error_co
 ├── data/
 │   ├── eval/                     # 50-question ground_truth_qa.json & benchmark reports
 │   └── sops/                     # 15 SMT technical manuals & factory SOP PDFs (155 pages)
-├── docs/                         # Architecture documentation & interactive HTML UI prototypes
+├── docs/                         # System architecture & database schema documentation
 └── docker-compose.yml            # PostgreSQL 16 + FastAPI Backend + Nginx React Frontend
 ```
 
