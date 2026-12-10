@@ -58,6 +58,16 @@ class Settings(BaseSettings):
             return f"sqlite+aiosqlite:///{db_file}"
         return v
 
+    @field_validator("UPLOAD_DIR", "CHROMA_PERSIST_DIR", mode="before")
+    @classmethod
+    def resolve_relative_storage_dir(cls, v: str) -> str:
+        """Chuẩn hóa đường dẫn tương đối (VD: ./data/chromadb) theo BACKEND_DIR để không phụ thuộc CWD."""
+        if v and isinstance(v, str):
+            p = Path(v)
+            if not p.is_absolute():
+                return str((BACKEND_DIR / p).resolve())
+        return v
+
     model_config = SettingsConfigDict(
         env_file=str(BACKEND_DIR / ".env"),
         env_file_encoding="utf-8",
