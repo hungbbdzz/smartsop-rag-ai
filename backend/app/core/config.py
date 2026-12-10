@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     # AI & LLM Settings
     LLM_PROVIDER: str = "gemini"  # "gemini" | "ollama"
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-2.5-flash"
+    GEMINI_MODEL: str = "gemini-3.5-flash"
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "qwen2.5:7b"
     EMBEDDING_MODEL_NAME: str = "BAAI/bge-m3"
